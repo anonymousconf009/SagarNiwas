@@ -144,3 +144,187 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:900px){.site-nav{gap:16px}.section{padding-left:8vw;padding-right:8vw}}
 @media(max-width:760px){.site-header{height:72px}.site-nav{top:72px;gap:12px}.site-nav>a:not(.nav-cta){padding:8px 0;font-size:14px}.hero{height:680px;min-height:0}.hero-content{padding:40px 8vw}.hero h1{font-size:clamp(48px,12vw,58px)}.hero-copy{font-size:15px}.section{padding:76px 8vw}.section-kicker{font-size:11px;margin-bottom:34px}.section h2,.food-heading h2{font-size:clamp(38px,10vw,48px)}.room-choice-grid{gap:12px}.room-choice-photo{height:138px}.room-choice-info{padding:14px}.room-choice-info h3{font-size:19px}.room-choice-info p{font-size:12px;min-height:88px}.availability{font-size:10px}.food-card{padding:24px}.food-card-image{margin:-24px -24px 18px;width:calc(100% + 48px)}.contact-stamp{font-size:120px;letter-spacing:-8px}}
 @media(prefers-reduced-motion:reduce){.room-choice,.site-nav>a,.button{transition:none}}
+
+
+/* Unslop refinement — adapted from unslop by Damir Sokolovsky
+   https://github.com/heydamir/unslop — CC BY 4.0
+   Keep Sagar Niwas' warm paper, timber and terracotta identity;
+   put visual emphasis on real rooms, clear information and the neighbourhood. */
+:root{
+  --paper:#f6f2ea;
+  --ink:#282923;
+  --muted:#666960;
+  --rust:#92513b;
+  --line:#d8d0c3;
+  --dark:#292d27;
+}
+h1,h2,h3,.room-details h3,.room-choice-info h3,.food-card h3{
+  text-wrap:balance;
+}
+p,.room-choice-info p,.food-card p,.faq-list details p{
+  text-wrap:pretty;
+}
+.section-kicker{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  width:100%;
+  color:#76503f;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:600;
+  letter-spacing:.15px;
+  text-transform:none;
+  border-bottom:1px solid var(--line);
+  padding-bottom:12px;
+  margin-bottom:42px;
+}
+.section-kicker::after{
+  content:"";
+  flex:1;
+  height:1px;
+  background:var(--line);
+}
+.eyebrow{
+  font-size:12px;
+  line-height:1.5;
+  letter-spacing:.1px;
+  text-transform:none;
+  font-weight:600;
+  margin-bottom:16px;
+}
+.hero h1{
+  max-width:720px;
+  font-size:clamp(56px,6.6vw,88px);
+  line-height:1.02;
+  letter-spacing:-1.8px;
+}
+.hero-copy{
+  color:rgba(255,255,255,.9);
+  max-width:470px;
+  font-size:16px;
+  line-height:1.75;
+}
+.section h2,.food-heading h2{
+  max-width:760px;
+  font-size:clamp(42px,4.8vw,64px);
+  line-height:1.1;
+  letter-spacing:-.9px;
+}
+.rooms-heading,.gallery-head,.food-heading,.location-grid,.faq-grid,.guest-grid,.patient-grid{
+  align-items:start;
+}
+.rooms-intro,.gallery-head>p,.room-chooser-heading>p,.food-heading>p,.location-copy,.faq-intro{
+  max-width:480px;
+  color:#55584f;
+  font-size:15px;
+  line-height:1.8;
+}
+.room-card,.room-choice,.food-card,.map-card{
+  box-shadow:0 1px 2px rgba(35,32,26,.035);
+}
+.room-choice,.food-card{
+  transition:border-color .16s ease,background-color .16s ease,box-shadow .16s ease;
+}
+.room-choice:hover,.food-card:not(.food-feature):hover{
+  border-color:#bcae9e;
+  box-shadow:0 5px 18px rgba(35,32,26,.055);
+}
+.room-choice-photo{
+  position:relative;
+}
+.room-choice-photo small{
+  font-size:11px;
+  letter-spacing:0;
+}
+.availability{
+  font-weight:600;
+}
+.food .section-kicker{
+  width:100%;
+  max-width:none;
+  margin-bottom:40px;
+}
+.food-card{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  min-height:240px;
+}
+.food-card h3{
+  margin-top:14px;
+  margin-bottom:10px;
+}
+.food-card p{
+  flex:1;
+  max-width:42ch;
+}
+.food-card a{
+  margin-top:20px;
+  font-weight:600;
+  text-underline-offset:4px;
+}
+.food-feature .food-type{
+  color:#e7bba4;
+}
+.nearby-list{
+  border-top:1px solid var(--line);
+  margin-top:28px;
+}
+.nearby-list>div{
+  padding:13px 0;
+  border-bottom:1px solid var(--line);
+}
+.nearby-list b{
+  font-size:14px;
+  font-weight:600;
+}
+.nearby-list span{
+  font-size:13px;
+}
+.faq-list details{
+  padding:18px 0;
+}
+.faq-list summary{
+  font-size:19px;
+  font-weight:500;
+}
+.contact h2{
+  max-width:700px;
+  font-size:clamp(46px,5.4vw,70px);
+  line-height:1.06;
+  letter-spacing:-1px;
+}
+.site-nav>a:not(.nav-cta){
+  color:#41443d;
+}
+.site-nav>a:not(.nav-cta):hover,.site-nav>a:not(.nav-cta):focus-visible{
+  color:#713e2e;
+  text-decoration:underline;
+  text-decoration-thickness:1px;
+  text-underline-offset:5px;
+}
+.site-nav>a.nav-cta{
+  color:#fff;
+}
+.site-nav>a.nav-cta:hover,.site-nav>a.nav-cta:focus-visible{
+  color:#fff;
+  background:#713e2e;
+}
+.button,.nav-cta{
+  font-weight:600;
+}
+.button:focus-visible,.site-nav a:focus-visible,.menu-toggle:focus-visible{
+  outline:2px solid #713e2e;
+  outline-offset:4px;
+}
+@media(max-width:760px){
+  .section-kicker{margin-bottom:30px;font-size:12px}
+  .hero h1{font-size:clamp(46px,11.5vw,60px);letter-spacing:-1px}
+  .section h2,.food-heading h2{font-size:clamp(38px,9.5vw,50px)}
+  .rooms-intro,.gallery-head>p,.room-chooser-heading>p,.food-heading>p{font-size:14px}
+  .food-card{min-height:0}
+}
+@media(prefers-reduced-motion:reduce){
+  .room-choice,.food-card,.site-nav>a{transition:none}
+}
