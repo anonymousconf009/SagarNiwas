@@ -1,15 +1,41 @@
 # Sagar Niwas Homestay website
 
-A responsive static website for Sagar Niwas Homestay, New Friends Colony, New Delhi.
+Responsive static website for Sagar Niwas Homestay, Sarai Jullena, New Friends Colony, New Delhi.
 
-## Preview locally
+## Supabase room and admin system
 
-Open `index.html` in a browser. The site uses Google Fonts and a photo thumbnail sourced from the property's Google listing.
+The website includes a private admin dashboard at `/admin.html`. It is designed to manage 17 separate rooms, room photos, nightly prices, availability, and the property photo gallery.
 
-## Publish with GitHub Pages
+### One-time Supabase setup
 
-In the repository, open **Settings → Pages**. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
+1. Create or open a Supabase project.
+2. In **Project Settings → API**, copy the **Project URL** and the **publishable key** (or legacy anon key). Never use the `service_role` key in browser code.
+3. Put those two public values in `supabase-config.js` as `url` and `anonKey`.
+4. Open **SQL Editor** in Supabase and run the complete `supabase-schema.sql` file.
+5. In **Authentication → Users**, create the administrator account using the intended admin email and a strong password.
+6. Copy that user's UUID from the Users page. In SQL Editor, run the following statement after replacing the UUID:
+   ```sql
+   insert into public.admin_users (user_id)
+   values ('PASTE-AUTH-USER-UUID-HERE');
+   ```
+   Only UUIDs explicitly inserted into `admin_users` are authorised to manage rooms and photos.
+7. Visit `/admin.html`, sign in with that admin account, and manage the 17 rooms.
+
+### Security notes
+
+- Row Level Security is enabled for the room and photo tables.
+- Public visitors can read the room details and public photo records only.
+- Only users registered in `admin_users` can change room data or upload/delete images.
+- The two Storage buckets are public for image viewing, but Storage writes are restricted to authorised admins.
+- The browser config contains only the project URL and publishable/anon key. Never paste a `service_role` key into this repository.
+- Do not add an admin signup form to the public website. Create admin users through the Supabase dashboard, then explicitly allowlist their UUID.
+
+## Preview and deployment
+
+Open `index.html` in a browser for a local preview. The site uses Google Fonts and remotely hosted property photographs.
+
+For GitHub Pages, open **Settings → Pages** and select **Deploy from a branch**, branch `main`, folder `/ (root)`, then save.
 
 ## Content verification
 
-The current site intentionally avoids unverified room categories, prices, amenities, ratings, review counts and contact numbers. Confirm those details before adding them to the public site.
+Room-specific photos, prices and availability should be entered by the property administrator. The public site does not invent prices or mark rooms available before the property confirms them. Confirm room details, amenities and accessibility arrangements directly with the property.
