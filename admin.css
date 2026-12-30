@@ -159,3 +159,13 @@
   .food-admin-item>img{width:72px;height:72px}
   .food-admin-item>.food-admin-actions{grid-column:2}
 }
+
+.room-editor-dropdown{display:block;padding:0;overflow:hidden}
+.room-editor-dropdown>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;cursor:pointer;font:500 21px "Playfair Display",Georgia,serif}
+.room-editor-dropdown>summary::-webkit-details-marker{display:none}
+.room-editor-dropdown>summary:after{content:"+";font:24px "DM Sans",sans-serif;color:#98563f}
+.room-editor-dropdown[open]>summary:after{content:"−"}
+.room-editor-dropdown>summary span{font:12px "DM Sans",sans-serif;color:#696b63}
+.room-editor-content{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,2fr);gap:24px;padding:20px;border-top:1px solid #d8d1c5}
+.food-admin-copy p a{color:#89503b;font-weight:700;text-underline-offset:3px}
+@media(max-width:700px){.room-editor-dropdown>summary{align-items:flex-start}.room-editor-dropdown>summary span{display:none}.room-editor-content{grid-template-columns:1fr}}
