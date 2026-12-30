@@ -95,6 +95,31 @@ async function loadRooms() {
     card.append(photoArea,info);
     grid.append(card);
   }
+  const foodGrid = document.querySelector(".food-grid");
+  const { data: places, error: placesError } = await supabase.from("nearby_places")
+    .select("id,name,category,description,address,map_url,website_url,image_path,is_featured")
+    .order("display_order").order("name");
+  if (!placesError && places?.length && foodGrid) {
+    foodGrid.innerHTML = "";
+    places.forEach(place => {
+      const card = document.createElement("article");
+      card.className = `food-card${place.is_featured ? " food-feature" : ""}`;
+      if (place.image_path) {
+        const image = document.createElement("img"); image.className = "food-card-image";
+        image.src = supabase.storage.from("site-gallery").getPublicUrl(place.image_path).data.publicUrl;
+        image.alt = place.name; image.loading = "lazy"; card.append(image);
+      }
+      const category = document.createElement("span"); category.className = "food-type";
+      category.textContent = place.category || "NEARBY RECOMMENDATION";
+      const heading = document.createElement("h3"); heading.textContent = place.name;
+      const description = document.createElement("p"); description.textContent = place.description;
+      card.append(category,heading,description);
+      if (place.address) { const address = document.createElement("p"); address.className = "food-address"; address.textContent = place.address; card.append(address); }
+      if (place.map_url) { const map = document.createElement("a"); map.href = place.map_url; map.target = "_blank"; map.rel = "noopener"; map.textContent = "View on Google Maps ↗"; card.append(map); }
+      if (place.website_url) { const site = document.createElement("a"); site.href = place.website_url; site.target = "_blank"; site.rel = "noopener"; site.textContent = "Website / menu ↗"; card.append(site); }
+      foodGrid.append(card);
+    });
+  }
   const gallery = document.querySelector(".gallery-grid");
   const { data: galleryPhotos, error: galleryError } = await supabase
     .from("site_photos")
