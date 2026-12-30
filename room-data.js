@@ -168,6 +168,15 @@ document.querySelector("#room-filter-reset")?.addEventListener("click",() => {
   applyRoomFilters();
 });
 
+document.querySelector(".room-choice-grid")?.addEventListener("click",event => {
+  const link=event.target.closest('a[href="#booking-enquiry"]');
+  if(!link) return;
+  const room=link.closest(".room-choice");
+  const number=room?.dataset.roomNumber;
+  const select=document.querySelector("#enquiry-room");
+  if(number && select) select.value="Room "+String(number).padStart(2,"0");
+});
+
 const enquiryForm = document.querySelector("#stay-enquiry-form");
 if (enquiryForm) {
   const checkin = document.querySelector("#enquiry-checkin");
