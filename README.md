@@ -4,7 +4,7 @@ A responsive static website for Sagar Niwas Homestay, New Friends Colony, New De
 
 ## Preview locally
 
-Open `index.html` in a browser. The site uses Google Fonts and remote Unsplash images.
+Open `index.html` in a browser. The site uses Google Fonts and a photo thumbnail sourced from the property's Google listing.
 
 ## Publish with GitHub Pages
 
