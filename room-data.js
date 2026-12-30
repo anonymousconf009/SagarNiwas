@@ -42,6 +42,7 @@ async function loadRooms() {
     const card = document.createElement("article");
     card.className = "room-choice";
     card.dataset.status = room.availability || "unconfirmed";
+    card.dataset.roomNumber = String(room.room_number).padStart(2,"0");
     card.dataset.price = room.price_per_night == null ? "" : String(room.price_per_night);
     const photos = (room.room_photos || []).sort((a,b) => a.display_order - b.display_order);
     const [statusText, statusClass] = availabilityLabel(room.availability);
@@ -89,7 +90,7 @@ async function loadRooms() {
       : `₹${Number(room.price_per_night).toLocaleString("en-IN")} / night`;
     const link = document.createElement("a");
     link.className = "text-link";
-    link.href = `https://wa.me/919873161610?text=${encodeURIComponent(`Hello, I would like to enquire about ${heading.textContent}. Please share the current availability and total price.`)}`;
+    link.href = "#booking-enquiry";
     link.target = "_blank";
     link.rel = "noopener";
     link.textContent = "Enquire about this room ↗";
