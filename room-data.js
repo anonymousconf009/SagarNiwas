@@ -99,7 +99,7 @@ async function loadRooms() {
   }
   const foodGrid = document.querySelector(".food-grid");
   const { data: places, error: placesError } = await supabase.from("nearby_places")
-    .select("id,name,category,description,address,map_url,website_url,image_path,is_featured")
+    .select("id,name,category,description,address,map_url,website_url,phone,price_range,opening_hours,delivery_info,image_path,is_featured")
     .order("display_order").order("name");
   if (!placesError && places?.length && foodGrid) {
     foodGrid.innerHTML = "";
@@ -117,8 +117,11 @@ async function loadRooms() {
       const description = document.createElement("p"); description.textContent = place.description;
       card.append(category,heading,description);
       if (place.address) { const address = document.createElement("p"); address.className = "food-address"; address.textContent = place.address; card.append(address); }
+      const meta = [place.price_range,place.opening_hours,place.delivery_info].filter(Boolean);
+      if (meta.length) { const details = document.createElement("p"); details.className = "food-meta"; details.textContent = meta.join(" · "); card.append(details); }
       if (place.map_url) { const map = document.createElement("a"); map.href = place.map_url; map.target = "_blank"; map.rel = "noopener"; map.textContent = "View on Google Maps ↗"; card.append(map); }
       if (place.website_url) { const site = document.createElement("a"); site.href = place.website_url; site.target = "_blank"; site.rel = "noopener"; site.textContent = "Website / menu ↗"; card.append(site); }
+      if (place.phone) { const phone = document.createElement("a"); phone.href = "tel:"+place.phone.replace(/[^+0-9]/g,""); phone.textContent = "Call "+place.phone; card.append(phone); }
       foodGrid.append(card);
     });
   }
