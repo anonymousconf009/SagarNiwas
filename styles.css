@@ -51,3 +51,96 @@
 .food-address,.food-meta{font-size:10px!important;line-height:1.6;color:var(--muted)}
 .food-card .food-meta{margin:0 0 8px}
 @media(max-width:760px){.room-filter-bar{align-items:stretch;flex-direction:column}.room-filter-bar input,.room-filter-bar select{width:100%}.booking-enquiry{grid-template-columns:1fr;padding:22px}.stay-enquiry-form{grid-template-columns:1fr}.stay-enquiry-form .enquiry-wide{grid-column:auto}}
+
+
+/* Unslop design pass — Sagar Niwas
+   Adapted from unslop by Damir Sokolovsky: https://github.com/heydamir/unslop (CC BY 4.0)
+   Direction: a calm, welcoming South Delhi homestay; warm plaster, paper and dark timber;
+   restrained terracotta accents; real rooms and the neighbourhood map carry the visual detail. */
+:root{--paper:#f5f1e9;--ink:#282923;--muted:#696b63;--rust:#98563f;--line:#d8d1c5;--dark:#292d27;--serif:"Playfair Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif}
+body{line-height:1.68}
+.site-header{height:84px;border-bottom:1px solid rgba(40,41,35,.08)}
+.site-nav{gap:24px;font-size:13px;letter-spacing:0}
+.site-nav>a:not(.nav-cta){padding:10px 0;color:#4e514a;transition:color .18s ease}
+.site-nav>a:not(.nav-cta):hover,.site-nav>a:not(.nav-cta):focus-visible{color:var(--rust)}
+.site-nav>a.nav-cta{padding:12px 20px;border-radius:4px;background:var(--rust);color:#fff}
+.site-nav>a.nav-cta:hover,.site-nav>a.nav-cta:focus-visible{background:#7e4634;color:#fff}
+.brand{font-size:22px}.brand small{font-size:10px;letter-spacing:1.1px}
+.hero{height:min(790px,calc(100svh - 84px));min-height:620px}
+.hero-content{max-width:680px;margin-left:11vw;padding:64px 24px}
+.hero h1{font-size:clamp(54px,6.2vw,86px);line-height:1.04;letter-spacing:-1.5px}
+.hero h1 em,.contact h2 em,h2 em{font-style:normal}
+.eyebrow{font-size:12px;letter-spacing:.8px;text-transform:none;font-weight:600;margin-bottom:18px}
+.eyebrow.light{color:#f0c5ad}
+.hero-copy{font-size:16px;line-height:1.7;max-width:460px}
+.button{min-height:48px;padding:14px 20px;border-radius:4px;font-size:12px;letter-spacing:.1px;text-transform:none;font-weight:600;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.button:hover{transform:none}
+.button-light:hover{background:#e6ded1;color:var(--ink)}
+.button-dark{background:#30342e}
+.section{padding-top:104px;padding-bottom:104px}
+.section-kicker{font-size:12px;letter-spacing:.35px;text-transform:none;font-weight:600;color:#80503e;border-bottom-color:#d1c8ba;margin-bottom:44px;padding-bottom:10px}
+.section h2{font-size:clamp(42px,4.7vw,62px);line-height:1.12;letter-spacing:-.8px}
+.section h2 em{color:#98563f}
+.lead{font-size:25px;line-height:1.35}
+.intro-text,.patient-copy,.location-copy,.faq-intro{font-size:15px;line-height:1.8}
+.text-link{font-size:13px;letter-spacing:0;font-weight:600;text-decoration-thickness:1px;text-underline-offset:4px}
+.text-link:hover{color:#713e2e}
+.photo-band{height:350px}
+.photo-band-image{background:#d8d0c2}
+.photo-band-image img{border-radius:3px;box-shadow:0 8px 24px rgba(35,32,26,.14)}
+.photo-band p{font-size:12px;letter-spacing:.5px;text-transform:none}
+.rooms{background:#ece6dc}
+.rooms-intro,.gallery-head>p,.room-chooser-heading>p,.food-heading>p{font-size:14px;line-height:1.8}
+.room-card{border:1px solid #d9d0c3;border-radius:5px;overflow:hidden;margin-top:48px}
+.room-photo,.room-photo img{min-height:390px}
+.room-details{padding:44px 8%}
+.room-tag{font-size:12px;letter-spacing:.35px;text-transform:none}
+.room-details h3,.amenities-wrap h3{font-size:34px;line-height:1.2}
+.room-details p,.amenity span{font-size:13px;line-height:1.7}
+.room-facts{gap:12px 18px}.room-facts span{font-size:12px;padding-top:12px}
+.amenity-grid{gap:1px;border-radius:4px;overflow:hidden}
+.amenity{padding:22px 20px;min-height:96px}
+.amenity b{font-size:18px}
+.gallery-grid{gap:16px}.gallery-grid img{border-radius:3px}
+.guest-notes{background:#eae4d9}
+.quote-list blockquote{font-size:21px;line-height:1.55}
+.quote-list cite{font-size:12px;line-height:1.5}
+.patient-welcome{background:#eae4d9}
+.patient-lead{font-size:25px;line-height:1.4}
+.access-note{border-left-width:2px;border-radius:3px;padding:20px}
+.access-icon{font-size:23px}
+.access-note strong{font-size:19px}.access-note span{font-size:13px;line-height:1.75}
+.room-chooser{margin-top:72px}
+.room-chooser-heading,.food-heading{gap:48px;margin-bottom:32px}
+.room-choice-grid{gap:18px}
+.room-choice{border-radius:5px;overflow:hidden;transition:border-color .18s ease,background-color .18s ease}
+.room-choice:hover{border-color:#b8a99a}
+.room-choice-photo{height:190px;background:#e0d8cb;color:#6d665c}
+.room-choice-photo span{font-size:24px;letter-spacing:0}
+.room-choice-photo small{font-size:11px;letter-spacing:.3px}
+.room-choice-info{padding:20px}
+.room-choice-info h3{font-size:22px}
+.availability{font-size:11px;letter-spacing:0;padding:5px 9px;border-radius:3px}
+.room-choice-info p{font-size:13px;line-height:1.65;min-height:64px}
+.room-choice-info .text-link{font-size:12px}
+.room-filter-bar{gap:16px;padding:18px 20px;border-radius:4px}
+.room-filter-bar label{font-size:12px;letter-spacing:0;text-transform:none;font-weight:600}
+.room-filter-bar input,.room-filter-bar select{border-radius:3px;padding:11px 12px;font-size:13px}
+.food .section-kicker{max-width:none;width:max-content;letter-spacing:.35px;font-size:12px;margin-bottom:40px}
+.food-heading h2{font-size:clamp(42px,4.7vw,62px);line-height:1.12}
+.food-card{padding:28px;border:1px solid #ded6c9;border-radius:5px;min-height:220px;background:#eee8de}
+.food-card.food-feature{background:#30342e;border-color:#30342e}
+.food-type{font-size:12px;letter-spacing:.2px;text-transform:none;font-weight:600}
+.food-card h3{font-size:28px;line-height:1.2;margin:12px 0 9px}
+.food-card p{font-size:13px;line-height:1.7}
+.food-card a{font-size:12px;letter-spacing:0;text-decoration:underline;text-underline-offset:4px}
+.food-card-image{border-radius:3px}
+.location-grid{gap:8vw}.nearby-list b{font-size:13px}.nearby-list span{font-size:12px}
+.map-card{border-radius:5px;overflow:hidden}.map-pin{font-size:30px;text-shadow:none}.map-label{font-size:24px;letter-spacing:0}.map-sub{font-size:11px;letter-spacing:.3px}.map-open{font-size:12px;letter-spacing:.3px}
+.faq-list summary{font-size:20px;line-height:1.4}.faq-list details p{font-size:13px;line-height:1.75}
+.contact{min-height:480px}.contact h2{font-size:clamp(46px,5.2vw,68px);line-height:1.1}.contact-inner>p:not(.eyebrow){font-size:15px;line-height:1.75}.contact-address{font-size:13px!important}.contact-stamp{font-size:160px;letter-spacing:-12px}
+.footer{font-size:11px;letter-spacing:.2px}.footer small{font-size:11px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid #98563f;outline-offset:3px}
+@media(max-width:900px){.site-nav{gap:16px}.section{padding-left:8vw;padding-right:8vw}}
+@media(max-width:760px){.site-header{height:72px}.site-nav{top:72px;gap:12px}.site-nav>a:not(.nav-cta){padding:8px 0;font-size:14px}.hero{height:680px;min-height:0}.hero-content{padding:40px 8vw}.hero h1{font-size:clamp(48px,12vw,58px)}.hero-copy{font-size:15px}.section{padding:76px 8vw}.section-kicker{font-size:11px;margin-bottom:34px}.section h2,.food-heading h2{font-size:clamp(38px,10vw,48px)}.room-choice-grid{gap:12px}.room-choice-photo{height:138px}.room-choice-info{padding:14px}.room-choice-info h3{font-size:19px}.room-choice-info p{font-size:12px;min-height:88px}.availability{font-size:10px}.food-card{padding:24px}.food-card-image{margin:-24px -24px 18px;width:calc(100% + 48px)}.contact-stamp{font-size:120px;letter-spacing:-8px}}
+@media(prefers-reduced-motion:reduce){.room-choice,.site-nav>a,.button{transition:none}}
