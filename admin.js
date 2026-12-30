@@ -34,24 +34,23 @@ async function loadRooms() {
   roomList.innerHTML = "";
   data.forEach(room => {
     const photos = (room.room_photos || []).sort((a,b) => a.display_order - b.display_order);
-    const article = document.createElement("article");
-    article.className = "room-editor";
+    const article = document.createElement("details");
+    article.className = "room-editor room-editor-dropdown";
     article.innerHTML = `
-      <div><h3>Room ${String(room.room_number).padStart(2,"0")}</h3>
+      <summary><strong>Room ${String(room.room_number).padStart(2,"0")}</strong><span>${escapeText(room.title)} · ${escapeText(room.availability)}</span></summary><div class="room-editor-content"><div><h3>Room ${String(room.room_number).padStart(2,"0")}</h3>
         <label class="upload-label">Upload room photos<input type="file" accept="image/*" multiple data-upload-room="${room.id}"></label>
         <div class="room-admin-photos">${photos.map(p => `<div class="room-admin-photo"><img src="${escapeText(publicImage("room-photos",p.storage_path))}" alt=""><button type="button" data-delete-photo="${p.id}" data-path="${escapeText(p.storage_path)}" aria-label="Delete photo">×</button></div>`).join("") || '<span class="admin-empty">No photos uploaded yet.</span>'}</div>
       </div>
       <div><div class="room-editor-fields">
         <label>Room name<input data-field="title" value="${escapeText(room.title)}"></label>
         <label>Price per night (₹)<input data-field="price_per_night" type="number" min="0" step="0.01" value="${room.price_per_night ?? ""}" placeholder="Not set"></label>
-        <label class="wide">Description<textarea data-field="description">${escapeText(room.description)}</textarea></label>
         <label>Availability<select data-field="availability">
           <option value="unconfirmed" ${room.availability==="unconfirmed"?"selected":""}>Check availability</option>
           <option value="available" ${room.availability==="available"?"selected":""}>Available</option>
           <option value="booked" ${room.availability==="booked"?"selected":""}>Booked</option>
           <option value="unavailable" ${room.availability==="unavailable"?"selected":""}>Unavailable</option>
         </select></label>
-      </div><div class="room-editor-actions"><button type="button" class="admin-small-button" data-save-room="${room.id}">Save room details</button></div></div>`;
+      </div><div class="room-editor-actions"><button type="button" class="admin-small-button" data-save-room="${room.id}">Save room details</button></div></div></div>`;
     roomList.append(article);
   });
 }
@@ -126,7 +125,6 @@ roomList.addEventListener("click",async event => {
       const price = value("price_per_night");
       const { error } = await supabase.from("rooms").update({
         title:value("title").trim(),
-        description:value("description").trim(),
         price_per_night:price === "" ? null : Number(price),
         availability:value("availability"),
         updated_at:new Date().toISOString()
