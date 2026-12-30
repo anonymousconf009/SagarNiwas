@@ -95,6 +95,22 @@ async function loadRooms() {
     card.append(photoArea,info);
     grid.append(card);
   }
+  const gallery = document.querySelector(".gallery-grid");
+  const { data: galleryPhotos, error: galleryError } = await supabase
+    .from("site_photos")
+    .select("storage_path,caption,display_order")
+    .order("display_order");
+  if (!galleryError && galleryPhotos?.length && gallery) {
+    gallery.innerHTML = "";
+    galleryPhotos.forEach(photo => {
+      const img = document.createElement("img");
+      img.src = supabase.storage.from("site-gallery").getPublicUrl(photo.storage_path).data.publicUrl;
+      img.alt = photo.caption || "Sagar Niwas Homestay gallery photograph";
+      img.loading = "lazy";
+      gallery.append(img);
+    });
+  }
+
 }
 
 loadRooms();
