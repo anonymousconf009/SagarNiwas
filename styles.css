@@ -32,3 +32,22 @@
 /* Make section labels read as deliberate section headings */
 .section-kicker{display:block;width:max-content;max-width:100%;font-size:10px;font-weight:700;line-height:1.5;letter-spacing:2.2px;color:var(--rust);padding:0 0 12px;border-bottom:1px solid var(--line);margin-bottom:48px}
 @media(max-width:760px){.section-kicker{font-size:9px;letter-spacing:1.8px;margin-bottom:34px}}
+
+/* Booking enquiry and room discovery */
+.room-filter-bar{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:0 0 22px;padding:17px 20px;background:#ebe5da;border:1px solid var(--line)}
+.room-filter-bar label{display:grid;gap:6px;font-size:10px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.room-filter-bar input,.room-filter-bar select{min-width:180px;padding:10px 12px;border:1px solid #cfc6b8;background:var(--paper);font:12px var(--sans);color:var(--ink)}
+.room-filter-bar .text-link{border:0;background:none;padding:10px 0;cursor:pointer}
+.room-choice[hidden]{display:none!important}
+.booking-enquiry{display:grid;grid-template-columns:.8fr 1.2fr;gap:35px;margin-top:42px;padding:30px;background:#e9e3d8;border:1px solid var(--line)}
+.booking-enquiry h3{font:30px var(--serif);margin:8px 0}
+.booking-enquiry>div>p:last-child{font-size:12px;line-height:1.7;color:var(--muted)}
+.stay-enquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stay-enquiry-form label{display:grid;gap:6px;font-size:10px;font-weight:700;color:var(--muted)}
+.stay-enquiry-form input,.stay-enquiry-form select,.stay-enquiry-form textarea{width:100%;padding:11px 12px;border:1px solid #cfc6b8;background:var(--paper);font:12px var(--sans);color:var(--ink);border-radius:0}
+.stay-enquiry-form .enquiry-wide{grid-column:1/-1}
+.stay-enquiry-form button{cursor:pointer;justify-content:center}
+.food-card-image{display:block;object-fit:cover}
+.food-address,.food-meta{font-size:10px!important;line-height:1.6;color:var(--muted)}
+.food-card .food-meta{margin:0 0 8px}
+@media(max-width:760px){.room-filter-bar{align-items:stretch;flex-direction:column}.room-filter-bar input,.room-filter-bar select{width:100%}.booking-enquiry{grid-template-columns:1fr;padding:22px}.stay-enquiry-form{grid-template-columns:1fr}.stay-enquiry-form .enquiry-wide{grid-column:auto}}
