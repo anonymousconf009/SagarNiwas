@@ -41,6 +41,8 @@ async function loadRooms() {
   for (const room of rooms) {
     const card = document.createElement("article");
     card.className = "room-choice";
+    card.dataset.status = room.availability || "unconfirmed";
+    card.dataset.price = room.price_per_night == null ? "" : String(room.price_per_night);
     const photos = (room.room_photos || []).sort((a,b) => a.display_order - b.display_order);
     const [statusText, statusClass] = availabilityLabel(room.availability);
     const photoArea = document.createElement("div");
@@ -139,3 +141,44 @@ async function loadRooms() {
 }
 
 loadRooms();
+
+const statusFilter = document.querySelector("#room-status-filter");
+const priceFilter = document.querySelector("#room-price-filter");
+const roomGrid = document.querySelector(".room-choice-grid");
+function applyRoomFilters() {
+  if (!roomGrid) return;
+  const status = statusFilter?.value || "all";
+  const maxPrice = priceFilter?.value ? Number(priceFilter.value) : null;
+  roomGrid.querySelectorAll(".room-choice").forEach(card => {
+    const cardStatus = card.dataset.status || "unconfirmed";
+    const price = card.dataset.price || "";
+    const statusMatch = status === "all" || cardStatus === status;
+    const priceMatch = maxPrice === null || (price !== "" && Number(price) <= maxPrice);
+    card.hidden = !(statusMatch && priceMatch);
+  });
+}
+statusFilter?.addEventListener("change",applyRoomFilters);
+priceFilter?.addEventListener("input",applyRoomFilters);
+document.querySelector("#room-filter-reset")?.addEventListener("click",() => {
+  if(statusFilter) statusFilter.value="all";
+  if(priceFilter) priceFilter.value="";
+  applyRoomFilters();
+});
+
+const enquiryForm = document.querySelector("#stay-enquiry-form");
+if (enquiryForm) {
+  const checkin = document.querySelector("#enquiry-checkin");
+  const checkout = document.querySelector("#enquiry-checkout");
+  const today = new Date();
+  const dateValue = d => [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+  checkin.min = dateValue(today); checkout.min = dateValue(today);
+  checkin.addEventListener("change",() => { checkout.min = checkin.value || dateValue(today); if(checkout.value && checkout.value <= checkin.value) checkout.value = ""; });
+  enquiryForm.addEventListener("submit",event => {
+    event.preventDefault();
+    if(!checkin.value || !checkout.value || checkout.value <= checkin.value) { checkout.setCustomValidity("Choose a check-out date after check-in."); checkout.reportValidity(); checkout.setCustomValidity(""); return; }
+    const date = value => new Date(value+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+    const msg = ["Hello Sagar Niwas, I would like to enquire about a stay.","Check-in: "+date(checkin.value),"Check-out: "+date(checkout.value),"Guests: "+document.querySelector("#enquiry-guests").value,"Preferred room: "+document.querySelector("#enquiry-room").value,document.querySelector("#enquiry-notes").value.trim(),"Please confirm availability, total price and booking terms. Thank you."].filter(Boolean).join(String.fromCharCode(10));
+    window.open("https://wa.me/919873161610?text="+encodeURIComponent(msg),"_blank","noopener");
+  });
+}
+
