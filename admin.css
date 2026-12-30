@@ -17,3 +17,29 @@
 .food-admin-copy p{font-size:11px;color:#77756c;margin:5px 0 0}
 .food-admin-list{margin-top:18px}
 @media(max-width:700px){.food-admin-form{grid-template-columns:1fr}.food-admin-form .wide{grid-column:auto}.food-admin-item{grid-template-columns:65px 1fr}.food-admin-item>img{width:65px;height:65px}.food-admin-item>.food-admin-actions{grid-column:2}}
+
+
+/* Unslop design pass — Sagar Niwas admin */
+.admin-body{background:#f1ede5;color:#282923;line-height:1.6}
+.admin-header{height:80px;background:#f7f3ec;border-bottom:1px solid #d8d1c5}
+.admin-back{font-size:13px;color:#89503b;text-decoration:underline;text-underline-offset:4px}
+.admin-main{max-width:1160px;margin:48px auto;padding:0 28px 88px}
+.admin-panel{background:#faf8f3;border:1px solid #d8d1c5;border-radius:5px;padding:28px;margin:20px 0}
+.admin-main h1{font-size:clamp(40px,5vw,58px);line-height:1.12;letter-spacing:-.7px}
+.admin-main h1 em{font-style:normal;color:#98563f}
+.admin-muted{font-size:14px;line-height:1.7;color:#696b63}
+.login-panel label,.room-editor label,.food-admin-form>label,.upload-label{font-size:13px;line-height:1.45;color:#4f514a;font-weight:600}
+.admin-main input:not([type=file]),.admin-main textarea,.admin-main select{border:1px solid #d4ccbf;background:#fffefa;border-radius:3px;padding:12px 13px;font-size:14px;min-height:44px}
+.admin-main input:focus-visible,.admin-main textarea:focus-visible,.admin-main select:focus-visible,.admin-main button:focus-visible{outline:2px solid #98563f;outline-offset:3px}
+.admin-main .button{border-radius:4px;min-height:46px;font-size:13px;text-transform:none;letter-spacing:0}
+.admin-section-head h2{font-size:30px;line-height:1.2}
+.admin-count{font-size:13px;color:#696b63}
+.room-editor{border-radius:4px;background:#f0ece4;border-color:#d8d1c5;padding:20px}
+.room-editor h3{font-size:23px;line-height:1.25}
+.room-editor-actions{gap:10px}
+.admin-small-button{border-radius:3px;padding:10px 13px;font-size:12px;letter-spacing:0}
+.food-admin-form{background:#f0ece4;border-color:#d8d1c5;border-radius:4px;padding:20px}
+.food-admin-item{padding:16px 0;gap:18px}
+.food-admin-copy strong{font-size:20px}.food-admin-copy span{font-size:12px;color:#89503b;font-weight:600}.food-admin-copy p{font-size:13px;line-height:1.6}
+.admin-message{font-size:13px}
+@media(max-width:700px){.admin-main{margin:30px auto;padding:0 16px 56px}.admin-panel{padding:20px}.admin-header{height:72px}.admin-title-row{gap:12px}}
