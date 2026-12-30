@@ -91,8 +91,6 @@ async function loadRooms() {
     const link = document.createElement("a");
     link.className = "text-link";
     link.href = "#booking-enquiry";
-    link.target = "_blank";
-    link.rel = "noopener";
     link.textContent = "Enquire about this room ↗";
     info.append(top,description,price,link);
     card.append(photoArea,info);
@@ -102,9 +100,15 @@ async function loadRooms() {
   const { data: places, error: placesError } = await supabase.from("nearby_places")
     .select("id,name,category,description,address,map_url,website_url,phone,price_range,opening_hours,delivery_info,image_path,is_featured")
     .order("display_order").order("name");
-  if (!placesError && places?.length && foodGrid) {
+  if (!placesError && foodGrid) {
     foodGrid.innerHTML = "";
-    places.forEach(place => {
+    if (!places?.length) {
+      const empty = document.createElement("p");
+      empty.className = "fine-print";
+      empty.textContent = "Nearby recommendations are being updated. Please ask the property for local suggestions.";
+      foodGrid.append(empty);
+    }
+    (places || []).forEach(place => {
       const card = document.createElement("article");
       card.className = `food-card${place.is_featured ? " food-feature" : ""}`;
       if (place.image_path) {
@@ -131,9 +135,15 @@ async function loadRooms() {
     .from("site_photos")
     .select("storage_path,caption,display_order")
     .order("display_order");
-  if (!galleryError && galleryPhotos?.length && gallery) {
+  if (!galleryError && gallery) {
     gallery.innerHTML = "";
-    galleryPhotos.forEach(photo => {
+    if (!galleryPhotos?.length) {
+      const empty = document.createElement("p");
+      empty.className = "fine-print";
+      empty.textContent = "Property photos will be added here soon.";
+      gallery.append(empty);
+    }
+    (galleryPhotos || []).forEach(photo => {
       const img = document.createElement("img");
       img.src = supabase.storage.from("site-gallery").getPublicUrl(photo.storage_path).data.publicUrl;
       img.alt = photo.caption || "Sagar Niwas Homestay gallery photograph";
