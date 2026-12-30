@@ -46,3 +46,14 @@ Room-specific photos, prices and availability should be entered by the property 
 The admin dashboard includes a **Local food & nearby places** editor. An authorised administrator can add, edit and delete restaurants, cafés and other nearby recommendations, including descriptions, categories, addresses, Google Maps links, website/menu links, optional photos and a featured flag. Public visitors see the saved recommendations in the Food nearby section.
 
 After this feature is added, run the updated `supabase-schema.sql` in the Supabase SQL Editor once to create the `nearby_places` table and its row-level security policies. Existing room and gallery data is preserved by the `IF NOT EXISTS` statements. Keep the Supabase service-role key private; the site uses only the publishable/anon key.
+
+
+## Guest enquiries and room discovery
+
+The room chooser includes availability and maximum nightly price filters. Each room enquiry opens the shared stay enquiry form with the selected room pre-filled. Guests enter check-in/check-out dates, party size and optional requirements; the form opens a prepared WhatsApp message to the property. This is an enquiry only, not an instant reservation or payment, and the property must confirm availability, price and terms.
+
+The nearby places editor supports category, description, address, Google Maps URL, website/menu URL, phone, indicative price range, opening hours, delivery/takeaway information, photo and featured status. After updating the SQL file, run the complete updated `supabase-schema.sql` in Supabase SQL Editor; it includes safe `ADD COLUMN IF NOT EXISTS` statements for the new optional fields.
+
+## Not yet enabled
+
+Online payment, confirmed online bookings, date-by-date inventory blocking, a reservation calendar and stored enquiry inbox are not enabled. These require a connected and tested backend and property-approved booking/payment policies. Do not advertise a room as confirmed based only on a WhatsApp enquiry.
