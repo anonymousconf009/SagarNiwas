@@ -143,3 +143,9 @@ create policy "Admins manage nearby places" on public.nearby_places for all to a
 grant select on public.nearby_places to anon, authenticated;
 grant insert, update, delete on public.nearby_places to authenticated;
 grant usage, select on sequence public.nearby_places_id_seq to authenticated;
+
+-- Additional editable neighbourhood-guide details (safe to re-run).
+alter table public.nearby_places add column if not exists phone text not null default '';
+alter table public.nearby_places add column if not exists price_range text not null default '';
+alter table public.nearby_places add column if not exists opening_hours text not null default '';
+alter table public.nearby_places add column if not exists delivery_info text not null default '';
