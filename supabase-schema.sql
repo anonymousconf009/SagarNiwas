@@ -116,5 +116,6 @@ from generate_series(1,17) as n
 on conflict (room_number) do nothing;
 
 grant select on public.rooms, public.room_photos, public.site_photos to anon, authenticated;
+grant select on public.admin_users to authenticated;
 grant insert, update, delete on public.rooms, public.room_photos, public.site_photos to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
