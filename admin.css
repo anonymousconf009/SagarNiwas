@@ -43,3 +43,119 @@
 .food-admin-copy strong{font-size:20px}.food-admin-copy span{font-size:12px;color:#89503b;font-weight:600}.food-admin-copy p{font-size:13px;line-height:1.6}
 .admin-message{font-size:13px}
 @media(max-width:700px){.admin-main{margin:30px auto;padding:0 16px 56px}.admin-panel{padding:20px}.admin-header{height:72px}.admin-title-row{gap:12px}}
+
+
+/* Unslop refinement — adapted from unslop by Damir Sokolovsky
+   https://github.com/heydamir/unslop — CC BY 4.0 */
+.admin-main{
+  max-width:1240px;
+  padding-left:32px;
+  padding-right:32px;
+}
+.admin-title-row{
+  align-items:flex-end;
+  padding-bottom:12px;
+}
+.admin-title-row h1{
+  max-width:760px;
+  text-wrap:balance;
+}
+.admin-section-head{
+  align-items:flex-start;
+  padding-bottom:16px;
+  border-bottom:1px solid #d8d1c5;
+}
+.admin-section-head h2{
+  margin:4px 0 8px;
+  font-size:clamp(25px,3vw,32px);
+  line-height:1.18;
+  letter-spacing:-.3px;
+}
+.admin-section-head .eyebrow{
+  margin-bottom:8px;
+}
+.admin-section-head .admin-muted{
+  max-width:620px;
+  margin:8px 0 0;
+}
+.admin-panel{
+  padding:32px;
+  border-radius:6px;
+}
+.room-editor{
+  grid-template-columns:minmax(210px,.8fr) minmax(0,2fr);
+  gap:24px;
+  border-radius:5px;
+}
+.room-editor-fields{
+  gap:16px;
+}
+.room-editor h3{
+  font-size:24px;
+  font-weight:500;
+}
+.food-admin-form{
+  gap:16px 18px;
+  padding:24px;
+}
+.food-admin-form>label{
+  gap:8px;
+}
+.food-admin-actions{
+  gap:10px;
+}
+.admin-small-button{
+  min-height:38px;
+  border-radius:4px;
+  transition:background-color .16s ease,color .16s ease,border-color .16s ease;
+}
+.admin-small-button:hover{
+  background:#92513b;
+  color:#fff;
+  border-color:#92513b;
+}
+.admin-small-button.secondary:hover{
+  background:#e6e0d6;
+  color:#282923;
+  border-color:#aaa397;
+}
+.admin-small-button.danger:hover{
+  background:#a13f32;
+  color:#fff;
+  border-color:#a13f32;
+}
+.food-admin-item{
+  grid-template-columns:104px minmax(0,1fr) auto;
+  padding:18px 0;
+}
+.food-admin-item>img{
+  width:104px;
+  height:82px;
+  border-radius:3px;
+}
+.food-admin-copy strong{
+  font-size:21px;
+  line-height:1.25;
+}
+.food-admin-copy p{
+  max-width:68ch;
+  font-size:13px;
+  line-height:1.65;
+}
+.admin-main input:not([type=file]):focus,.admin-main textarea:focus,.admin-main select:focus{
+  border-color:#92513b;
+  box-shadow:0 0 0 2px rgba(146,81,59,.12);
+  outline:none;
+}
+.admin-main button:disabled{
+  opacity:.55;
+  cursor:wait;
+}
+@media(max-width:700px){
+  .admin-main{padding-left:16px;padding-right:16px}
+  .admin-panel{padding:20px}
+  .admin-section-head{display:block}
+  .food-admin-item{grid-template-columns:72px minmax(0,1fr)}
+  .food-admin-item>img{width:72px;height:72px}
+  .food-admin-item>.food-admin-actions{grid-column:2}
+}
