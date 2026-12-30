@@ -1,0 +1,100 @@
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+const config = window.SUPABASE_CONFIG || {};
+const grid = document.querySelector(".room-choice-grid");
+
+function showConnectionNote(message) {
+  const note = document.querySelector(".room-chooser .fine-print");
+  if (note) note.textContent = message;
+}
+
+function availabilityLabel(value) {
+  return ({
+    available: ["Available", "available"],
+    booked: ["Booked", "booked"],
+    unavailable: ["Unavailable", "unavailable"],
+    unconfirmed: ["Check availability", "pending"]
+  })[value] || ["Check availability", "pending"];
+}
+
+async function loadRooms() {
+  if (!config.url || !config.anonKey) {
+    showConnectionNote("Room photos, prices and live availability will appear here once the secure admin system is connected and the room details have been added.");
+    return;
+  }
+
+  const supabase = createClient(config.url, config.anonKey);
+  const { data: rooms, error } = await supabase
+    .from("rooms")
+    .select("id, room_number, title, description, price_per_night, currency, availability, room_photos(storage_path, display_order)")
+    .order("room_number");
+
+  if (error) {
+    console.error("Could not load room information:", error.message);
+    showConnectionNote("Room information is temporarily unavailable. Please contact the property to confirm current rates and availability.");
+    return;
+  }
+
+  if (!rooms?.length) return;
+  grid.innerHTML = "";
+
+  for (const room of rooms) {
+    const card = document.createElement("article");
+    card.className = "room-choice";
+    const photos = (room.room_photos || []).sort((a,b) => a.display_order - b.display_order);
+    const [statusText, statusClass] = availabilityLabel(room.availability);
+    const photoArea = document.createElement("div");
+    photoArea.className = "room-choice-photo room-choice-photo-live";
+
+    if (photos.length) {
+      const photoGrid = document.createElement("div");
+      photoGrid.className = "room-photo-thumbnails";
+      photos.slice(0,3).forEach(photo => {
+        const img = document.createElement("img");
+        img.src = supabase.storage.from("room-photos").getPublicUrl(photo.storage_path).data.publicUrl;
+        img.alt = room.title || `Room ${room.room_number}`;
+        img.loading = "lazy";
+        photoGrid.append(img);
+      });
+      photoArea.append(photoGrid);
+      if (photos.length > 3) {
+        const count = document.createElement("span");
+        count.className = "photo-count";
+        count.textContent = `+${photos.length - 3} photos`;
+        photoArea.append(count);
+      }
+    } else {
+      const placeholder = document.createElement("small");
+      placeholder.textContent = "ROOM PHOTOS COMING SOON";
+      photoArea.append(placeholder);
+    }
+
+    const info = document.createElement("div");
+    info.className = "room-choice-info";
+    const top = document.createElement("div");
+    const heading = document.createElement("h3");
+    heading.textContent = room.title || `Room ${String(room.room_number).padStart(2,"0")}`;
+    const status = document.createElement("span");
+    status.className = `availability ${statusClass}`;
+    status.textContent = statusText;
+    top.append(heading,status);
+    const description = document.createElement("p");
+    description.textContent = room.description || "Contact the property for room details.";
+    const price = document.createElement("p");
+    price.className = "room-price";
+    price.textContent = room.price_per_night == null
+      ? "Price: please enquire"
+      : `₹${Number(room.price_per_night).toLocaleString("en-IN")} / night`;
+    const link = document.createElement("a");
+    link.className = "text-link";
+    link.href = `https://wa.me/919873161610?text=${encodeURIComponent(`Hello, I would like to enquire about ${heading.textContent}. Please share the current availability and total price.`)}`;
+    link.target = "_blank";
+    link.rel = "noopener";
+    link.textContent = "Enquire about this room ↗";
+    info.append(top,description,price,link);
+    card.append(photoArea,info);
+    grid.append(card);
+  }
+}
+
+loadRooms();
