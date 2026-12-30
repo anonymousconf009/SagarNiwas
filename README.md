@@ -39,3 +39,10 @@ For GitHub Pages, open **Settings → Pages** and select **Deploy from a branch*
 ## Content verification
 
 Room-specific photos, prices and availability should be entered by the property administrator. The public site does not invent prices or mark rooms available before the property confirms them. Confirm room details, amenities and accessibility arrangements directly with the property.
+
+
+## Managing local recommendations
+
+The admin dashboard includes a **Local food & nearby places** editor. An authorised administrator can add, edit and delete restaurants, cafés and other nearby recommendations, including descriptions, categories, addresses, Google Maps links, website/menu links, optional photos and a featured flag. Public visitors see the saved recommendations in the Food nearby section.
+
+After this feature is added, run the updated `supabase-schema.sql` in the Supabase SQL Editor once to create the `nearby_places` table and its row-level security policies. Existing room and gallery data is preserved by the `IF NOT EXISTS` statements. Keep the Supabase service-role key private; the site uses only the publishable/anon key.
