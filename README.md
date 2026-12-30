@@ -57,3 +57,8 @@ The nearby places editor supports category, description, address, Google Maps UR
 ## Not yet enabled
 
 Online payment, confirmed online bookings, date-by-date inventory blocking, a reservation calendar and stored enquiry inbox are not enabled. These require a connected and tested backend and property-approved booking/payment policies. Do not advertise a room as confirmed based only on a WhatsApp enquiry.
+
+
+## Design credit
+
+The visual refinement pass takes inspiration from [unslop by Damir Sokolovsky](https://github.com/heydamir/unslop), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The implementation is adapted for Sagar Niwas and retains its warm neighbourhood-homestay identity.
