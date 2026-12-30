@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="admin.css">
   <script src="supabase-config.js"></script>
   <script type="module" src="admin.js"></script>
+  <script type="module" src="nearby-admin.js"></script>
 </head>
 <body class="admin-body">
   <header class="admin-header"><a class="brand" href="index.html"><span class="brand-mark">SN</span><span>Sagar Niwas<small>ADMINISTRATION</small></span></a><a href="index.html" class="admin-back">View public website ↗</a></header>
@@ -27,6 +28,22 @@
       <div class="admin-title-row"><div><p class="eyebrow">Property management</p><h1>Room <em>dashboard.</em></h1><p class="admin-muted">Update room details, photos, prices and public availability.</p></div><button id="logout" class="button button-dark" type="button">Sign out</button></div>
       <div id="admin-message" class="admin-message" role="status"></div>
       <section class="admin-panel"><div class="admin-section-head"><div><p class="eyebrow">17 individual rooms</p><h2>Manage rooms</h2></div><span id="room-count" class="admin-count">Loading…</span></div><div id="room-editor-list" class="room-editor-list"></div></section>
+      <section class="admin-panel" id="food-management">
+        <div class="admin-section-head"><div><p class="eyebrow">Neighbourhood guide</p><h2>Local food & nearby places</h2><p class="admin-muted">Add, edit, feature or remove restaurants, cafés, shops and useful nearby services.</p></div></div>
+        <form id="food-form" class="food-admin-form">
+          <input id="food-id" type="hidden">
+          <label>Place name<input id="food-name" required maxlength="120" placeholder="Restaurant or place name"></label>
+          <label>Category / short label<input id="food-category" maxlength="80" placeholder="e.g. North Indian · Family dining"></label>
+          <label class="wide">Description<textarea id="food-description" maxlength="500" required placeholder="What should guests know about this place?"></textarea></label>
+          <label>Address / area<input id="food-address" maxlength="220" placeholder="Street, market or neighbourhood"></label>
+          <label>Google Maps link<input id="food-map" type="url" placeholder="https://maps.google.com/..."></label>
+          <label>Website / menu link (optional)<input id="food-website" type="url" placeholder="https://..."></label>
+          <label>Photo (optional)<input id="food-image" type="file" accept="image/*"></label>
+          <label class="food-feature-toggle"><input id="food-featured" type="checkbox"> Feature this recommendation</label>
+          <div class="food-admin-actions"><button class="admin-small-button" type="submit">Save recommendation</button><button class="admin-small-button secondary" id="food-cancel" type="button">Clear form</button></div>
+        </form>
+        <div id="food-admin-list" class="food-admin-list"></div>
+      </section>
       <section class="admin-panel"><div class="admin-section-head"><div><p class="eyebrow">Property images</p><h2>Website gallery</h2></div></div><label class="upload-label">Add gallery photos<input id="gallery-upload" type="file" accept="image/*" multiple></label><div id="gallery-list" class="gallery-admin-list"></div></section>
     </section>
   </main>
