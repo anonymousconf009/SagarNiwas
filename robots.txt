@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://anonymousconf009.github.io/SagarNiwas/sitemap.xml
+Sitemap: https://anonymousconf009.github.io/sitemap.xml
