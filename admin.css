@@ -169,3 +169,12 @@
 .room-editor-content{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,2fr);gap:24px;padding:20px;border-top:1px solid #d8d1c5}
 .food-admin-copy p a{color:#89503b;font-weight:700;text-underline-offset:3px}
 @media(max-width:700px){.room-editor-dropdown>summary{align-items:flex-start}.room-editor-dropdown>summary span{display:none}.room-editor-content{grid-template-columns:1fr}}
+
+
+/* Single room picker: choose one room, then edit only that room. */
+.room-picker-label{display:block;margin:0 0 8px;font-size:13px;font-weight:700;color:#4f514a}
+#room-selector{display:block;max-width:360px;margin:0 0 18px}
+.room-editor-single{display:grid;grid-template-columns:minmax(190px,.8fr) minmax(0,2fr);gap:24px;padding:22px;background:#f0ece4;border:1px solid #d8d1c5;border-radius:5px}
+.food-admin-actions .danger{font-weight:700}
+.food-admin-item .food-admin-actions .danger{min-width:76px}
+@media(max-width:700px){.room-editor-single{grid-template-columns:1fr}}
