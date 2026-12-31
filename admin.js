@@ -25,34 +25,55 @@ async function ensureAdmin(user) {
   if (error || !data) throw new Error("This account is not authorised as a Sagar Niwas administrator.");
 }
 
+let roomsCache = [];
+let selectedRoomId = "";
+
+function renderSelectedRoom() {
+  const room = roomsCache.find(item => String(item.id) === String(selectedRoomId)) || roomsCache[0];
+  if (!room) {
+    roomList.innerHTML = '<p class="admin-empty">No rooms were found.</p>';
+    return;
+  }
+  selectedRoomId = String(room.id);
+  const photos = (room.room_photos || []).sort((a,b) => a.display_order - b.display_order);
+  roomList.innerHTML = `
+    <label class="room-picker-label" for="room-selector">Choose a room</label>
+    <select id="room-selector" aria-label="Choose room to manage">
+      ${roomsCache.map(item => `<option value="${escapeText(item.id)}" ${String(item.id)===selectedRoomId?"selected":""}>Room ${String(item.room_number).padStart(2,"0")}</option>`).join("")}
+    </select>
+    <article class="room-editor room-editor-single">
+      <div>
+        <h3>Room ${String(room.room_number).padStart(2,"0")}</h3>
+        <label class="upload-label">Upload room photos<input type="file" accept="image/*" multiple data-upload-room="${escapeText(room.id)}"></label>
+        <div class="room-admin-photos">${photos.map(p => `<div class="room-admin-photo"><img src="${escapeText(publicImage("room-photos",p.storage_path))}" alt=""><button type="button" data-delete-photo="${escapeText(p.id)}" data-path="${escapeText(p.storage_path)}" aria-label="Delete photo">×</button></div>`).join("") || '<span class="admin-empty">No photos uploaded yet.</span>'}</div>
+      </div>
+      <div>
+        <div class="room-editor-fields">
+          <label>Room name<input data-field="title" value="${escapeText(room.title)}"></label>
+          <label>Price per night (₹)<input data-field="price_per_night" type="number" min="0" step="0.01" value="${room.price_per_night ?? ""}" placeholder="Not set"></label>
+          <label>Availability<select data-field="availability">
+            <option value="unconfirmed" ${room.availability==="unconfirmed"?"selected":""}>Check availability</option>
+            <option value="available" ${room.availability==="available"?"selected":""}>Available</option>
+            <option value="booked" ${room.availability==="booked"?"selected":""}>Booked</option>
+            <option value="unavailable" ${room.availability==="unavailable"?"selected":""}>Unavailable</option>
+          </select></label>
+        </div>
+        <div class="room-editor-actions"><button type="button" class="admin-small-button" data-save-room="${escapeText(room.id)}">Save room details</button></div>
+      </div>
+    </article>`;
+}
+
 async function loadRooms() {
   const { data, error } = await supabase.from("rooms")
     .select("id,room_number,title,description,price_per_night,availability,room_photos(id,storage_path,display_order)")
     .order("room_number");
   if (error) throw error;
-  document.querySelector("#room-count").textContent = `${data.length} / 17 rooms`;
-  roomList.innerHTML = "";
-  data.forEach(room => {
-    const photos = (room.room_photos || []).sort((a,b) => a.display_order - b.display_order);
-    const article = document.createElement("details");
-    article.className = "room-editor room-editor-dropdown";
-    article.innerHTML = `
-      <summary><strong>Room ${String(room.room_number).padStart(2,"0")}</strong><span>${escapeText(room.title)} · ${escapeText(room.availability)}</span></summary><div class="room-editor-content"><div><h3>Room ${String(room.room_number).padStart(2,"0")}</h3>
-        <label class="upload-label">Upload room photos<input type="file" accept="image/*" multiple data-upload-room="${room.id}"></label>
-        <div class="room-admin-photos">${photos.map(p => `<div class="room-admin-photo"><img src="${escapeText(publicImage("room-photos",p.storage_path))}" alt=""><button type="button" data-delete-photo="${p.id}" data-path="${escapeText(p.storage_path)}" aria-label="Delete photo">×</button></div>`).join("") || '<span class="admin-empty">No photos uploaded yet.</span>'}</div>
-      </div>
-      <div><div class="room-editor-fields">
-        <label>Room name<input data-field="title" value="${escapeText(room.title)}"></label>
-        <label>Price per night (₹)<input data-field="price_per_night" type="number" min="0" step="0.01" value="${room.price_per_night ?? ""}" placeholder="Not set"></label>
-        <label>Availability<select data-field="availability">
-          <option value="unconfirmed" ${room.availability==="unconfirmed"?"selected":""}>Check availability</option>
-          <option value="available" ${room.availability==="available"?"selected":""}>Available</option>
-          <option value="booked" ${room.availability==="booked"?"selected":""}>Booked</option>
-          <option value="unavailable" ${room.availability==="unavailable"?"selected":""}>Unavailable</option>
-        </select></label>
-      </div><div class="room-editor-actions"><button type="button" class="admin-small-button" data-save-room="${room.id}">Save room details</button></div></div></div>`;
-    roomList.append(article);
-  });
+  roomsCache = data || [];
+  document.querySelector("#room-count").textContent = `${roomsCache.length} / 17 rooms`;
+  if (!roomsCache.some(room => String(room.id) === selectedRoomId)) {
+    selectedRoomId = String(roomsCache[0]?.id || "");
+  }
+  renderSelectedRoom();
 }
 
 async function loadGallery() {
@@ -115,6 +136,25 @@ document.querySelector("#logout").addEventListener("click",async () => {
   message(loginMessage,"You have signed out.");
 });
 
+roomList.addEventListener("change", event => {
+  if (event.target.id === "room-selector") {
+    selectedRoomId = event.target.value;
+    renderSelectedRoom();
+    return;
+  }
+  const input = event.target.closest("[data-upload-room]");
+  if (!input?.files?.length) return;
+  (async () => {
+    try {
+      const roomId = input.dataset.uploadRoom;
+      await uploadFiles([...input.files],"room-photos",`room-${roomId}`,path =>
+        supabase.from("room_photos").insert({room_id:roomId,storage_path:path}));
+      await loadRooms();
+      message(adminMessage,"Room photos uploaded.","success");
+    } catch (err) { message(adminMessage,err.message,"error"); }
+  })();
+});
+
 roomList.addEventListener("click",async event => {
   const saveButton = event.target.closest("[data-save-room]");
   const deleteButton = event.target.closest("[data-delete-photo]");
@@ -143,18 +183,6 @@ roomList.addEventListener("click",async event => {
   } catch (err) { message(adminMessage,err.message,"error"); }
 });
 
-roomList.addEventListener("change",async event => {
-  const input = event.target.closest("[data-upload-room]");
-  if (!input?.files?.length) return;
-  try {
-    const roomId = input.dataset.uploadRoom;
-    await uploadFiles([...input.files],"room-photos",`room-${roomId}`,path =>
-      supabase.from("room_photos").insert({room_id:roomId,storage_path:path}));
-    await loadRooms();
-    message(adminMessage,"Room photos uploaded.","success");
-  } catch (err) { message(adminMessage,err.message,"error"); }
-  input.value = "";
-});
 
 document.querySelector("#gallery-upload").addEventListener("change",async event => {
   if (!event.target.files?.length) return;
